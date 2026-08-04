@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoreID — Identidad digital sin plástico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="common.js" defer></script>
+<script src="principal.js" defer></script>
+</head>
+
+<body>
+<div class="grid-overlay"></div>
+
+<nav>
+  <div class="logo" data-nav="inicio"><div class="logo-mark">ID</div>CoreID</div>
+  <div class="nav-links">
+    <a href="#capacidades">Capacidades</a>
+    <a href="generador.html#generador">Generador</a>
+    <a href="#planes">Planes</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="nav-right" id="nav-right-guest">
+    <button class="nav-login" id="open-login">Iniciar sesión</button>
+    <button class="nav-cta" id="open-signup">Crear cuenta</button>
+  </div>
+  <div class="nav-right nav-session hidden" id="nav-right-session">
+    <div class="nav-pill" id="nav-role-pill" style="cursor:pointer;" title="Ver mi cuenta"><span class="dot"></span><span id="nav-role-text">—</span></div>
+    <button class="nav-login" id="btn-logout">Cerrar sesión</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Plataforma SaaS · Identidad institucional</div>
+    <h1>El plástico se queda atrás. <span class="grad">Tu identidad ahora vive en el teléfono.</span></h1>
+    <p class="lead">CoreID reemplaza los carnets físicos por credenciales digitales verificables con código QR, pensadas para instituciones educativas, empresas y organizaciones que necesitan control de acceso ágil, seguro y sin plástico.</p>
+    <div class="hero-actions">
+      <a href="generador.html#generador" class="btn-primary">Generar mi carnet digital</a>
+      <a href="#capacidades" class="btn-ghost">Ver cómo funciona</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">63%</div><div class="stat-label">de organizaciones aún usa<br>credenciales físicas</div></div>
+      <div><div class="stat-num">0g</div><div class="stat-label">de PVC por credencial<br>emitida en CoreID</div></div>
+      <div><div class="stat-num">&lt;1s</div><div class="stat-label">para validar una<br>identidad por QR</div></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="glow-ring"></div>
+    <div class="id-card-demo">
+      <div class="card-top-row">
+        <div class="card-org">COREID · ACCESO INSTITUCIONAL</div>
+        <div class="card-status">ACTIVO</div>
+      </div>
+      <div class="card-mid">
+        <div class="card-avatar">ID</div>
+        <div>
+          <div class="card-name">Nombre Apellido</div>
+          <div class="card-role">Cargo · Institución</div>
+        </div>
+      </div>
+      <div class="card-bottom-row">
+        <div class="card-id">ID-XXXX-XXXX<br>Vence: DD/MM/AAAA</div>
+        <div class="card-qr-mini"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="capabilities" id="capacidades">
+  <div class="section-head">
+    <span class="section-tag">Qué hace el QR de tu carnet</span>
+    <h2>Un solo escaneo, cinco funciones de seguridad</h2>
+    <p>Cada credencial CoreID lleva un código QR dinámico que conecta directamente con la base de datos institucional. Esto es lo que ocurre cada vez que alguien lo escanea.</p>
+  </div>
+  <div class="cap-grid">
+    <div class="cap-card">
+      <div class="cap-num">01</div>
+      <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+      <h3>Verificación de identidad</h3>
+      <p>Confirma en segundos que la persona es quien dice ser, comparando el QR escaneado contra el registro institucional.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">02</div>
+      <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+      <h3>Acceso a instalaciones</h3>
+      <p>Al escanear en una puerta o torniquete, autoriza o deniega la entrada según los permisos vigentes del usuario.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">03</div>
+      <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+      <h3>Consulta de datos</h3>
+      <p>Muestra al instante información básica del portador: nombre, rol, número de identificación y estado de la credencial.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">04</div>
+      <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+      <h3>Validación en tiempo real</h3>
+      <p>Verifica al momento si la credencial sigue activa o ha sido desactivada, sin depender de reportes manuales.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">05</div>
+      <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+      <h3>Registro de entradas y salidas</h3>
+      <p>Guarda cada escaneo como un evento de asistencia o movimiento, útil para control horario y auditorías.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLANES ===== -->
+<section id="planes">
+  <div class="section-head">
+    <span class="section-tag">Planes y precios</span>
+    <h2>Un plan para cada tamaño de institución</h2>
+    <p>Desde un colegio que empieza a digitalizar sus carnets, hasta una organización con miles de usuarios y necesidades de integración. Precios sugeridos, sujetos a cotización según volumen.</p>
+  </div>
+
+  <div class="plans-grid">
+    <!-- Plan Free -->
+    <div class="plan-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-tagline">Para probar CoreID sin costo en grupos pequeños.</div>
+      <div class="plan-price"><span class="amount">$0</span><span class="period">/ mes</span></div>
+      <div class="plan-scope">Hasta 50 usuarios activos</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Carnets digitales básicos</li>
+        <li>Código QR de validación</li>
+        <li>Panel administrativo básico</li>
+        <li>Actualización de información en tiempo real</li>
+        <li>Acceso desde dispositivos móviles</li>
+        <li>Soporte por correo electrónico</li>
+        <li>Almacenamiento seguro en la nube</li>
+      </ul>
+      <button class="plan-cta" data-plan="Free">Empezar gratis</button>
+    </div>
+
+    <!-- Plan Básico -->
+    <div class="plan-card">
+      <div class="plan-name">Básico</div>
+      <div class="plan-tagline">Para instituciones que dan su primer paso hacia la identificación digital.</div>
+      <div class="plan-price"><span class="amount">$150</span><span class="period">/ mes</span></div>
+      <div class="plan-scope">Hasta 300 usuarios</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Carnets digitales ilimitados para los usuarios contratados</li>
+        <li>Código QR de validación</li>
+        <li>Panel administrativo básico</li>
+        <li>Actualización de datos en tiempo real</li>
+        <li>Soporte por correo electrónico</li>
+        <li>Reportes básicos</li>
+      </ul>
+      <button class="plan-cta" data-plan="Básico">Empezar con Básico</button>
+    </div>
+
+    <!-- Plan Intermedio -->
+    <div class="plan-card featured">
+      <div class="plan-badge">Más elegido</div>
+      <div class="plan-name">Intermedio</div>
+      <div class="plan-tagline">Para instituciones y empresas en crecimiento que necesitan más control.</div>
+      <div class="plan-price"><span class="amount">$350</span><span class="period">/ mes</span></div>
+      <div class="plan-scope">Desde 301 a 1.000 usuarios</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="included-prev">Todo lo del plan Básico, más:</li>
+        <li>QR dinámico con mayor seguridad</li>
+        <li>Registro de entradas y salidas</li>
+        <li>Gestión de visitantes y contratistas</li>
+        <li>Personalización de carnets</li>
+        <li>Reportes avanzados</li>
+        <li>Soporte prioritario</li>
+      </ul>
+      <button class="plan-cta" data-plan="Intermedio">Elegir Intermedio</button>
+    </div>
+
+    <!-- Plan Premium -->
+    <div class="plan-card">
+      <div class="plan-name">Premium</div>
+      <div class="plan-tagline">Para organizaciones grandes con integración y seguridad avanzada.</div>
+      <div class="plan-price"><span class="amount">$700</span><span class="period">/ mes</span></div>
+      <div class="plan-scope">Más de 1.000 usuarios</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="included-prev">Todo lo del plan Intermedio, más:</li>
+        <li>Integración con sistemas institucionales</li>
+        <li>API para desarrolladores</li>
+        <li>Autenticación multifactor (MFA)</li>
+        <li>Roles y permisos avanzados</li>
+        <li>Auditoría y trazabilidad completa</li>
+        <li>Dominio personalizado</li>
+        <li>Gerente de cuenta dedicado</li>
+      </ul>
+      <button class="plan-cta" data-plan="Premium">Elegir Premium</button>
+    </div>
+  </div>
+  <p class="plans-note">¿Tu institución supera los 5.000 usuarios o necesita condiciones especiales? Contáctanos para una cotización personalizada.</p>
+</section>
+
+<!-- ===== MODELO ===== -->
+<section id="modelo" style="padding-top:0;">
+  <div class="section-head">
+    <span class="section-tag">Por qué CoreID</span>
+    <h2>Una alternativa real al carnet de plástico</h2>
+    <p>Nacido como modelo de negocio SaaS B2B, CoreID busca reducir los costos operativos y el impacto ambiental de los procesos tradicionales de identificación institucional, sin perder la seguridad que ofrecen los carnets físicos.</p>
+  </div>
+  <div class="cap-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="cap-card">
+      <div class="cap-num">IMPACTO</div>
+      <h3>Cero plástico de un solo uso</h3>
+      <p>Cada credencial digital evita el uso de PVC y tintas asociadas a la impresión, reposición y desecho de carnets físicos.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">SEGURIDAD</div>
+      <h3>Revocación inmediata</h3>
+      <p>Si alguien pierde su dispositivo o termina su relación con la institución, su acceso se desactiva al instante, sin esperar a recoger un carnet físico.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">EFICIENCIA</div>
+      <h3>Cero impresión, cero espera</h3>
+      <p>Sin costos de impresión, distribución ni reposición: las instituciones administran credenciales desde un panel centralizado en la nube.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto">
+  <div class="section-head">
+    <span class="section-tag">Hablemos</span>
+    <h2>Contacto</h2>
+    <p>¿Tienes dudas sobre algún plan o quieres una demostración para tu institución? Escríbenos.</p>
+  </div>
+  <div class="cap-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="cap-card">
+      <div class="cap-num">VENTAS</div>
+      <h3>Equipo comercial</h3>
+      <p>ventas@coreid-demo.com<br>+506 4000-1122</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">SOPORTE</div>
+      <h3>Soporte técnico</h3>
+      <p>soporte@coreid-demo.com<br>+506 4000-1133</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">ALIANZAS</div>
+      <h3>Alianzas institucionales</h3>
+      <p>alianzas@coreid-demo.com<br>+506 4000-1144</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>CoreID — Plataforma de identidad digital institucional.</div>
+  <div>Modelo de negocio · Emprendimiento e innovación</div>
+</footer>
+
+<!-- ===== MODAL: INICIAR SESIÓN ===== -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal-box">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-eyebrow">Acceso institucional</div>
+    <h3>Iniciar sesión</h3>
+    <p class="modal-sub">Ingresa con la cuenta de tu institución u organización.</p>
+    <div class="modal-error" id="login-error"></div>
+    <div class="form-row">
+      <label>Correo</label>
+      <input type="email" id="login-email" placeholder="admin@tuinstitucion.com">
+    </div>
+    <div class="form-row">
+      <label>Contraseña</label>
+      <input type="password" id="login-password" placeholder="••••••••">
+    </div>
+    <button class="gen-btn" id="login-submit">Entrar</button>
+    <p class="modal-switch-text">¿No tienes cuenta? <button data-switch-to="signup">Crear cuenta</button></p>
+    <div class="modal-note">Demostración: los datos se guardan en la base de datos de CoreID (Supabase), sin verificación adicional de identidad todavía.</div>
+  </div>
+</div>
+
+<!-- ===== MODAL: CREAR CUENTA ===== -->
+<div class="modal-overlay" id="modal-signup">
+  <div class="modal-box">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-eyebrow">Nueva cuenta</div>
+    <h3>Crear cuenta</h3>
+    <p class="modal-sub">Elige el tipo de cuenta que necesitas.</p>
+    <div class="modal-error" id="signup-error"></div>
+
+    <div class="role-pick">
+      <div class="role-opt selected" data-role="admin">
+        <strong>Administrador</strong>
+        <span>Gestiona la institución y emite carnets digitales</span>
+      </div>
+      <div class="role-opt" data-role="usuario">
+        <strong>Usuario</strong>
+        <span>Acceso para portar y generar tu propia credencial (sin panel administrativo)</span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label id="signup-name-label">Nombre de la institución u organización</label>
+      <input type="text" id="signup-name" placeholder="Nombre de la institución">
+    </div>
+    <div class="form-row">
+      <label>Correo</label>
+      <input type="email" id="signup-email" placeholder="admin@tuinstitucion.com">
+    </div>
+    <div class="form-row">
+      <label>Contraseña</label>
+      <input type="password" id="signup-password" placeholder="Mínimo 8 caracteres">
+    </div>
+    <button class="gen-btn" id="signup-submit">Crear cuenta</button>
+    <p class="modal-switch-text">¿Ya tienes cuenta? <button data-switch-to="login">Iniciar sesión</button></p>
+    <div class="modal-note">Demostración: en una versión real se verificaría el correo y el dominio institucional antes de habilitar el panel.</div>
+  </div>
+</div>
+
+<!-- ===== MODAL: MI CUENTA ===== -->
+<div class="modal-overlay" id="modal-account">
+  <div class="modal-box">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-eyebrow">Mi cuenta</div>
+    <h3 id="account-name">—</h3>
+    <p class="modal-sub" id="account-email">—</p>
+    <div class="modal-note" id="account-role-note" style="margin-bottom:24px;"></div>
+    <button class="gen-btn secondary" data-close>Cerrar</button>
+    <button class="gen-btn danger" id="account-delete-btn">Eliminar mi cuenta</button>
+    <div class="modal-note" style="margin-top:14px;">Eliminar la cuenta borra el acceso institucional. Los carnets ya emitidos permanecen guardados en la base de datos.</div>
+  </div>
+</div>
+
+<!-- ===== MODAL GENÉRICO: confirmación / aviso (reemplaza confirm()/alert() nativos) ===== -->
+<div class="modal-overlay" id="modal-generic">
+  <div class="modal-box">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-eyebrow" id="generic-eyebrow">Aviso</div>
+    <h3 id="generic-title">—</h3>
+    <p class="modal-sub" id="generic-message" style="margin-bottom:24px;">—</p>
+    <button class="gen-btn" id="generic-confirm-btn">Confirmar</button>
+    <button class="gen-btn secondary" id="generic-cancel-btn" data-close>Cancelar</button>
+  </div>
+</div>
+</body>
+</html>
